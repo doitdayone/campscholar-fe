@@ -1,0 +1,71 @@
+.editor {
+  padding: 1rem;
+  min-height: 200px;
+}
+
+.editor p.is-editor-empty:first-child::before {
+  color: #adb5bd;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Table styles */
+.editor table {
+  border-collapse: collapse;
+  margin: 0;
+  overflow: hidden;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.editor table td,
+.editor table th {
+  border: 2px solid #ced4da;
+  box-sizing: border-box;
+  min-width: 1em;
+  padding: 0.5rem;
+  position: relative;
+  vertical-align: top;
+}
+
+.editor table th {
+  font-weight: bold;
+  text-align: left;
+}
+
+.editor table .selectedCell:after {
+  content: "";
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+
+.editor table .column-resize-handle {
+  bottom: -2px;
+  position: absolute;
+  right: -2px;
+  pointer-events: none;
+  top: 0;
+  width: 4px;
+}
+
+.editor table p {
+  margin: 0;
+}
+
+/* Math styles */
+.editor .math-inline {
+  font-family: "KaTeX_Math", serif;
+  font-style: italic;
+}
+
+.editor .math-block {
+  display: block;
+  margin: 1em 0;
+}

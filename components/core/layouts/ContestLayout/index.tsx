@@ -1,0 +1,25 @@
+"use client";
+
+import React, { useEffect } from "react";
+import { useDispatch } from "react-redux";
+
+import { initializeUser } from "@/store/slices/auth/userSlice/userSlice";
+import PlatformNavbar from "../../common/nav-bar/platform-nav";
+import UserAvatar from "../../common/nav-bar/user-avatar";
+
+function ContestLayout({ children }: { children: React.ReactNode }) {
+  const dispatch = useDispatch();
+  useEffect(() => {
+    dispatch(initializeUser());
+  }, [dispatch]);
+  return (
+    <main className="flex flex-col items-center justify-center">
+      <PlatformNavbar>
+        <UserAvatar />
+      </PlatformNavbar>
+      {children}
+    </main>
+  );
+}
+
+export default ContestLayout;
